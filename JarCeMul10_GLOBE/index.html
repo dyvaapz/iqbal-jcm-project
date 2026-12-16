@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GLOBE — An Interactive Journey Through World History">
+  <title>GLOBE | The Living Atlas of History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- LOGIN -->
+  <main class="login-page" id="loginPage">
+    <section class="hero-section">
+      <div class="hero-overlay"></div>
+      <nav class="top-nav">
+        <a href="#" class="brand"><span class="brand-icon">✧</span> GLOBE<span class="brand-dot">.</span></a>
+        <span class="nav-caption">THE LIVING ATLAS OF HISTORY</span>
+      </nav>
+      <div class="hero-content">
+        <span class="eyebrow">✦ WANDER THROUGH NATURE, CULTURE & TIME</span>
+        <h1>Every Place<br>Has a <span>Story.</span></h1>
+        <p class="hero-description">From ancient kingdoms to modern nations, follow the paths, places, and people that shaped our shared story.</p>
+        <div class="hero-bottom"><div class="hero-line"></div><div><span class="small-label">YOUR JOURNEY BEGINS HERE</span><p>Find a place. Follow its story.</p></div></div>
+      </div>
+      <div class="hero-footer"><span>A WORLD OF STORIES</span><span>GLOBE © 2026</span></div>
+      <div class="decorative-circle circle-one"></div><div class="decorative-circle circle-two"></div>
+    </section>
+
+    <section class="form-section">
+      <div class="form-container">
+        <div class="mobile-brand">✧ GLOBE<span>.</span></div>
+        <div class="form-heading">
+          <span class="form-eyebrow">WELCOME TO GLOBE</span>
+          <h2>Begin Your Journey</h2>
+          <p>Sign in and explore the stories hidden throughout our world.</p>
+        </div>
+        <div class="login-tabs" role="tablist" aria-label="Choose login type">
+          <button class="tab-button active" id="visitorTab" type="button" role="tab" aria-selected="true">♙ Visitor</button>
+          <button class="tab-button" id="adminTab" type="button" role="tab" aria-selected="false">♜ Admin</button>
+        </div>
+        <form id="visitorForm" class="login-form">
+          <div class="input-group"><label for="visitorName">YOUR NAME</label><div class="input-wrapper"><span class="input-icon" aria-hidden="true">♙</span><input type="text" id="visitorName" placeholder="Enter your name" autocomplete="name" minlength="2" required></div></div>
+          <div class="input-group"><label for="visitorCountry">COUNTRY OF ORIGIN</label><div class="input-wrapper"><span class="input-icon" aria-hidden="true">◎</span><select id="visitorCountry" required><option value="" disabled selected>Select your country</option><option>Indonesia</option><option>Malaysia</option><option>Singapore</option><option>Thailand</option><option>Japan</option><option>China</option><option>South Korea</option><option>India</option><option>United States</option><option>United Kingdom</option><option>France</option><option>Germany</option><option>Australia</option><option>Other</option></select></div></div>
+          <button type="submit" class="login-button" id="visitorButton"><span>Enter GLOBE</span><span class="button-arrow">→</span></button>
+        </form>
+        <form id="adminForm" class="login-form hidden">
+          <div class="admin-notice"><span>✦</span> Administrator access only</div>
+          <div class="input-group"><label for="adminName">ADMIN USERNAME</label><div class="input-wrapper"><span class="input-icon">♙</span><input type="text" id="adminName" placeholder="Enter admin username" autocomplete="username" required></div></div>
+          <div class="input-group"><label for="adminPassword">PASSWORD</label><div class="input-wrapper"><span class="input-icon">♧</span><input type="password" id="adminPassword" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="password-toggle" id="togglePassword" aria-label="Show password" aria-pressed="false">◉</button></div></div>
+          <button type="submit" class="login-button" id="adminButton"><span>Access Dashboard</span><span class="button-arrow">→</span></button>
+        </form>
+        <div class="message-box" id="messageBox" role="status" aria-live="polite"></div>
+        <div class="form-divider"><span></span><p>THE WORLD IS WAITING</p><span></span></div>
+        <p class="form-footer">Discover the past, one country at a time.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- VISITOR WELCOME -->
+  <main class="welcome-page hidden" id="welcomePage">
+    <nav class="app-nav">
+      <a class="brand" href="#" aria-label="GLOBE home">✧ GLOBE<span class="brand-dot">.</span></a>
+      <span class="nav-caption" id="welcomeRole">YOUR PERSONAL HISTORY JOURNEY</span>
+      <button class="nav-logout" id="welcomeLogout">Sign out ↗</button>
+    </nav>
+    <div class="welcome-content">
+      <span class="welcome-star">✧</span>
+      <p class="form-eyebrow">A WORLD OF STORIES AWAITS</p>
+      <h1 id="welcomeTitle">Welcome, Explorer!</h1>
+      <p id="welcomeDescription">Your journey through world history starts here.</p>
+      <div class="welcome-stats"><div><strong>7</strong><span>CONTINENTS</span></div><i></i><div><strong>∞</strong><span>STORIES</span></div><i></i><div><strong>1</strong><span>WORLD</span></div></div>
+      <button class="login-button welcome-start" id="startButton"><span>Start Exploring</span><span class="button-arrow">→</span></button>
+      <p class="welcome-note">"The more you know about the past, the better prepared you are for the future."</p>
+    </div>
+  </main>
+
+  <!-- WORLD EXPLORER -->
+  <main class="explorer-page hidden" id="explorerPage">
+    <header class="explorer-header">
+      <a class="brand" href="#" id="explorerHome">✧ GLOBE<span class="brand-dot">.</span></a>
+      <div class="explorer-heading"><span class="form-eyebrow">A FIELD GUIDE TO OUR PAST</span><h1>World Explorer</h1></div>
+      <div class="header-actions"><span id="explorerGreeting">Hello, Explorer</span><button class="nav-logout" id="explorerLogout">Sign out ↗</button></div>
+    </header>
+    <section class="explorer-intro">
+      <div><p>CHOOSE A COUNTRY, UNCOVER ITS PAST</p><h2>Every border holds a story.</h2><span>Explore the interactive world map, select a country, and discover the moments that shaped its history.</span></div>
+      <div class="atlas-note"><span>✦</span> INTERACTIVE WORLD ATLAS</div>
+    </section>
+    <section class="explorer-layout">
+      <div class="map-card">
+        <div class="map-topline"><span>✦ INTERACTIVE ATLAS</span><span id="mapHint">Click a country to explore</span></div>
+        <div id="worldMap" class="map-view"></div>
+        <div class="map-legend"><span><i></i> Selectable countries</span><span>Scroll to zoom · Drag to move</span></div>
+      </div>
+      <aside class="history-card" id="historyCard">
+        <div class="history-empty" id="historyEmpty"><span class="empty-icon">✧</span><p class="form-eyebrow">YOUR NEXT DISCOVERY</p><h2>Select a country</h2><p>Select a country on the map to reveal a historical moment, its date, and three fascinating facts.</p><span class="empty-hint">YOUR JOURNEY STARTS WITH CURIOSITY</span></div>
+        <div class="history-content hidden" id="historyContent">
+          <div class="history-country-label">COUNTRY PROFILE</div>
+          <p class="history-region" id="historyRegion">ASIA</p>
+          <h2 id="historyCountry">Indonesia</h2>
+          <div class="history-divider"></div>
+          <p class="history-section-label">A MOMENT IN HISTORY</p>
+          <h3 id="historyTitle">The proclamation of independence</h3>
+          <p class="history-date" id="historyDate">17 August 1945</p>
+          <p class="history-description" id="historyDescription"></p>
+          <p class="history-section-label facts-label">3 FACTS TO REMEMBER</p>
+          <ol class="fact-list" id="historyFacts"></ol>
+          <a class="source-link" id="historySource" href="#" target="_blank" rel="noopener noreferrer">Explore historical source ↗</a>
+        </div>
+      </aside>
+    </section>
+    <footer class="explorer-footer"><span>GLOBE © 2026</span><span>LEARN FROM THE PAST · EXPLORE THE WORLD</span></footer>
+  </main>
+
+  <!-- ADMIN DASHBOARD -->
+  <main class="admin-page hidden" id="adminPage">
+    <header class="admin-header"><a class="brand" href="#">✧ GLOBE<span class="brand-dot">.</span></a><span class="admin-label">ADMINISTRATION</span><button class="nav-logout" id="adminLogout">Sign out ↗</button></header>
+    <section class="admin-main">
+      <p class="form-eyebrow">GLOBE CONTROL ROOM</p><h1>Welcome back, Iqbal.</h1><p class="admin-subtitle">A simple overview of the history explorer experience.</p>
+      <div class="admin-summary"><article><span>COUNTRIES IN THIS DEMO</span><strong>8+</strong><small>Curated and live country profiles</small></article><article><span>EXPLORER VIEWS</span><strong>1</strong><small>Interactive 2D world map</small></article><article><span>CONTENT STATUS</span><strong>Ready</strong><small>Demo content available</small></article></div>
+      <div class="admin-info"><span class="admin-info-icon">✧</span><div><h2>Content preview</h2><p>This coursework version uses sample history content stored directly in JavaScript. There is no database or real account management. The visitor experience is available through the Explore button below.</p><button class="login-button" id="adminExploreButton"><span>Preview World Explorer</span><span class="button-arrow">→</span></button></div></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

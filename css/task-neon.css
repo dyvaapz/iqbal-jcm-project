@@ -1,0 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--neon-cyan:#00f5ff;--neon-pink:#ff3bd4;--neon-purple:#9b5cff;--neon-lime:#b8ff35}
+body{font-family:'Space Grotesk',sans-serif!important;background-color:#080b13!important;color:#edf7ff!important}
+main, .container, .app, .wrapper{max-width:1100px}
+button,.btn,input[type=submit]{border-radius:8px!important}
+button:hover,.btn:hover{filter:brightness(1.12);box-shadow:0 0 18px rgba(0,245,255,.3)}
+input,textarea,select{max-width:100%}
